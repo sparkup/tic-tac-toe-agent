@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: tic-tac-toe-agent-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - CORS_ORIGINS=http://localhost:5173,https://tic-tac-toe-agent.demo.sparkup.local,https://tic-tac-toe-agent.sparkup.local
+    volumes:
+      - ./backend/src:/app/src
+    command: node --watch src/server.js
+    networks:
+      - public
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.routers.ttt-api-local.rule=Host(`api-tic-tac-toe-agent.demo.sparkup.local`) || Host(`api-tic-tac-toe-agent.sparkup.local`)
+      - traefik.http.routers.ttt-api-local.entrypoints=websecure
+      - traefik.http.routers.ttt-api-local.tls=true
+      - traefik.http.services.ttt-api-local.loadbalancer.server.port=8080
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: tic-tac-toe-agent-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=https://api-tic-tac-toe-agent.demo.sparkup.local
+      - VITE_PUBLIC_URL=tic-tac-toe-agent.demo.sparkup.dev
+      - VITE_LOCAL_URL=tic-tac-toe-agent.demo.sparkup.local
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - backend
+    networks:
+      - public
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=public
+      - traefik.http.routers.ttt-web-local.rule=Host(`tic-tac-toe-agent.sparkup.local`) || Host(`tic-tac-toe-agent.demo.sparkup.local`)
+      - traefik.http.routers.ttt-web-local.entrypoints=websecure
+      - traefik.http.routers.ttt-web-local.tls=true
+      - traefik.http.services.ttt-web-local.loadbalancer.server.port=5173
+      - traefik.http.routers.ttt-web-local-http.rule=Host(`tic-tac-toe-agent.sparkup.local`) || Host(`tic-tac-toe-agent.demo.sparkup.local`)
+      - traefik.http.routers.ttt-web-local-http.entrypoints=web
+      - traefik.http.routers.ttt-web-local-http.middlewares=ttt-redirect-to-https
+      - traefik.http.routers.ttt-web-local-http.service=noop@internal
+      - traefik.http.middlewares.ttt-redirect-to-https.redirectscheme.scheme=https
+      - traefik.http.middlewares.ttt-redirect-to-https.redirectscheme.permanent=true
+
+networks:
+  public:
+    external: true

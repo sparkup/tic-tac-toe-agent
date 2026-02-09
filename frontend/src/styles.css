@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+.ttt-status {
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.ttt-hero-avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
+  flex: 0 0 auto;
+}
+
+.ttt-hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(70px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 16px;
+}
+
+.ttt-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #fff;
+  font-size: 46px;
+  font-weight: 700;
+  color: #1f2b4d;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+}
+
+.ttt-cell:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+.ttt-cell.is-filled {
+  cursor: default;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.ttt-cell.is-fading {
+  opacity: 0.5;
+}
+
+.ttt-cell.is-X {
+  color: #7c5cff;
+}
+
+.ttt-cell.is-O {
+  color: #22a7f0;
+}
+
+.ttt-cell.is-winning {
+  border: 2px solid #7c5cff;
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.12);
+}
+
+.ttt-cell.is-winning-O {
+  border-color: #22a7f0;
+  box-shadow: 0 0 0 4px rgba(34, 167, 240, 0.18);
+}
+
+.ttt-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ttt-history ol {
+  margin: 0 0 0 18px;
+}
+.ttt-list {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.ttt-endpoints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .ttt-board {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

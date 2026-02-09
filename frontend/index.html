@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe Agent | SparkUp Demo</title>
+    <meta name="description" content="Play Tic Tac Toe against a deterministic AI agent." />
+    <script>
+      (function () {
+        var host = window.location.hostname || "";
+        var isLocal =
+          host.endsWith(".local") ||
+          host === "localhost" ||
+          host === "127.0.0.1";
+        var scheme = window.location.protocol === "https:" ? "https" : "http";
+        var base = isLocal
+          ? scheme + "://static.sparkup.local"
+          : "https://static.sparkup.dev";
+
+        window.__SPARKUP_STATIC_BASE__ = base;
+
+        var favicons = [
+          { rel: "icon", sizes: "32x32", href: base + "/favicon-32x32.png" },
+          { rel: "icon", sizes: "16x16", href: base + "/favicon-16x16.png" },
+          { rel: "icon", type: "image/x-icon", href: base + "/favicon.ico" },
+          { rel: "icon", type: "image/png", href: base + "/favicon.png" }
+        ];
+
+        favicons.forEach(function (icon) {
+          var link = document.createElement("link");
+          link.rel = icon.rel;
+          if (icon.sizes) link.sizes = icon.sizes;
+          if (icon.type) link.type = icon.type;
+          link.href = icon.href;
+          document.head.appendChild(link);
+        });
+
+        var bootstrap = document.createElement("link");
+        bootstrap.rel = "stylesheet";
+        bootstrap.href = base + "/css/bootstrap.min.css";
+        document.head.appendChild(bootstrap);
+
+        var sparkup = document.createElement("link");
+        sparkup.rel = "stylesheet";
+        sparkup.href = base + "/css/sparkup-ui.css";
+        document.head.appendChild(sparkup);
+
+        var demo = document.createElement("link");
+        demo.rel = "stylesheet";
+        demo.href = base + "/css/sparkup-demo.css";
+        document.head.appendChild(demo);
+
+        var bootstrapJs = document.createElement("script");
+        bootstrapJs.src = base + "/js/bootstrap.bundle.min.js";
+        bootstrapJs.defer = true;
+        document.head.appendChild(bootstrapJs);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
